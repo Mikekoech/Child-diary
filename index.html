@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Little Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #fffaf3;
+      --card: #ffffff;
+      --ink: #2a2a2a;
+      --muted: #6b7280;
+      --accent: #ff9eb6; /* pink */
+      --accent-2: #8ad3ff; /* sky */
+      --accent-3: #a5e7a1; /* mint */
+      --accent-4: #ffd27a; /* sun */
+      --ring: rgba(255, 158, 182, 0.45);
+      --shadow: 0 10px 25px rgba(0,0,0,.08);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(60px 60px at 10% 10%, rgba(255,212,240,.35) 0, rgba(255,212,240,0) 70%),
+        radial-gradient(80px 60px at 90% 5%, rgba(173,216,255,.35) 0, rgba(173,216,255,0) 70%),
+        radial-gradient(60px 80px at 15% 90%, rgba(197,255,191,.35) 0, rgba(197,255,191,0) 70%),
+        var(--bg);
+    }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: saturate(1.2) blur(6px);
+      background: rgba(255,250,243,0.7);
+      border-bottom: 1px dashed #f2e6d6;
+    }
+    .nav{
+      max-width: 1100px; margin: 0 auto; padding: 14px 18px;
+      display:flex; align-items:center; gap:16px; justify-content:space-between;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:46px; height:46px; border-radius:50%;
+      background: conic-gradient(from 210deg, var(--accent), var(--accent-4), var(--accent-3), var(--accent-2), var(--accent));
+      box-shadow: var(--shadow);
+      display:grid; place-items:center; color:white; font-weight:800;
+      font-family: 'Baloo 2', cursive; letter-spacing:0.5px;
+    }
+    .title{font-family:'Baloo 2', cursive; font-size:1.4rem}
+    nav a{
+      text-decoration:none; color:var(--ink); font-weight:700; padding:8px 12px; border-radius:12px;
+    }
+    nav a:hover{background: #ffffff80}
+
+    /* Layout */
+    .container{max-width:1100px; margin:24px auto; padding:0 18px;}
+    .grid{
+      display:grid; grid-template-columns: 1.6fr .9fr; gap:22px;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns: 1fr;}
+    }
+
+    /* Cards */
+    .card{
+      background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+      border: 2px dashed #f3eadb; overflow:hidden;
+    }
+    .card-head{
+      display:flex; align-items:center; gap:10px; padding:14px 16px; font-weight:800;
+      background: linear-gradient(180deg, #fff, #fff9f0);
+      border-bottom: 1px dashed #f2e6d6; font-family:'Baloo 2', cursive;
+    }
+    .card-content{padding:16px}
+
+    /* New entry form */
+    .row{display:grid; gap:12px; grid-template-columns:1fr 1fr}
+    .row-1{grid-template-columns:1fr}
+    label{font-weight:700; font-size:.95rem}
+    input[type="text"], input[type="date"], textarea{
+      width:100%; padding:12px 14px; border-radius:14px; border:2px solid #f2e6d6; background:#fff;
+      outline:none; font:inherit;
+    }
+    textarea{min-height:140px; resize:vertical}
+    input:focus, textarea:focus{box-shadow:0 0 0 5px var(--ring); border-color: var(--accent)}
+
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; border:none; cursor:pointer;
+      padding:12px 16px; border-radius:999px; font-weight:800; letter-spacing:.3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2)); color:#fff;
+      box-shadow: var(--shadow);
+    }
+    .btn:active{transform: translateY(1px)}
+
+    /* Entry cards */
+    .entry{display:grid; gap:10px; background:#fff; border-radius:16px; border:2px solid #f2e6d6; padding:14px}
+    .entry h4{margin:0; font-family:'Baloo 2', cursive}
+    .entry .meta{color:var(--muted); font-size:.9rem}
+    .tag{display:inline-block; padding:6px 10px; border-radius:999px; font-weight:800; font-size:.8rem}
+    .tag.sun{background: #fff3d1}
+    .tag.fun{background: #e9fff0}
+    .tag.study{background: #eaf4ff}
+
+    /* Sidebar */
+    .calendar{display:grid; grid-template-columns: repeat(7, 1fr); gap:6px; font-weight:700}
+    .calendar .dow{color:var(--muted); font-weight:800}
+    .calendar .day{
+      background:#fff; border:2px dashed #f2e6d6; border-radius:10px; padding:8px; text-align:center;
+    }
+    .calendar .day.today{background: #ffeef5; border-color: var(--accent)}
+
+    .moods{display:flex; gap:8px; flex-wrap:wrap}
+    .moods button{
+      border:none; background:#fff; border:2px dashed #f2e6d6; border-radius:12px; padding:8px 10px; cursor:pointer;
+      font-size:20px; box-shadow: var(--shadow);
+    }
+
+    /* Footer */
+    footer{padding:30px 18px 60px; text-align:center; color:var(--muted)}
+
+    /* Print: only entries */
+    @media print{
+      header, .new-entry, .sidebar, footer{display:none}
+      .container{max-width:none}
+      .entries .entry{page-break-inside: avoid}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">LD</div>
+        <div class="title">Little Diary</div>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#new">New Entry</a>
+        <a href="#entries">Entries</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <!-- Left: main content -->
+      <section>
+        <!-- New Entry Card (no real submit action yet—design only) -->
+        <div class="card new-entry" id="new">
+          <div class="card-head">Write a New Diary Entry ✍️</div>
+          <div class="card-content">
+            <!-- NOTE: No JS yet; form action is placeholder so design works with only HTML/CSS -->
+            <form action="#" method="post" aria-label="New diary entry form">
+              <div class="row">
+                <div>
+                  <label for="date">Date</label>
+                  <input type="date" id="date" name="date">
+                </div>
+                <div>
+                  <label for="title">Title</label>
+                  <input type="text" id="title" name="title" placeholder="e.g., A Sunny Park Day" />
+                </div>
+              </div>
+              <div class="row row-1">
+                <div>
+                  <label for="story">Story</label>
+                  <textarea id="story" name="story" placeholder="Write about your day…"></textarea>
+                </div>
+              </div>
+              <div style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+                <button type="submit" class="btn">Save Entry</button>
+                <span class="muted" style="color:var(--muted); font-size:.9rem">(Design only now—add JS or a backend later)</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Recent Entries -->
+        <div class="card entries" id="entries" style="margin-top:20px;">
+          <div class="card-head">Recent Entries 📚</div>
+          <div class="card-content" style="display:grid; gap:12px;">
+            <article class="entry" aria-labelledby="e1-title">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <h4 id="e1-title">Picnic at the Park</h4>
+                <span class="tag sun">☀️ Sunny</span>
+              </div>
+              <div class="meta">June 14, 2025 • With mom and dad</div>
+              <p>We fed ducks, flew a kite, and ate mangoes. I learned how to tie my shoelaces!</p>
+            </article>
+
+            <article class="entry" aria-labelledby="e2-title">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <h4 id="e2-title">Science Day</h4>
+                <span class="tag study">🔬 Study</span>
+              </div>
+              <div class="meta">June 10, 2025 • School</div>
+              <p>I made a volcano with baking soda and vinegar. It bubbled over the tray! 🌋</p>
+            </article>
+
+            <article class="entry" aria-labelledby="e3-title">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <h4 id="e3-title">Board Game Night</h4>
+                <span class="tag fun">🎲 Fun</span>
+              </div>
+              <div class="meta">June 3, 2025 • With cousin Jimmy</div>
+              <p>We played Ludo and I almost won. Next time I will! 😄</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: sidebar -->
+      <aside class="sidebar">
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-head">June 2025 Calendar 📅</div>
+          <div class="card-content">
+            <div class="calendar" aria-label="Calendar sample">
+              <div class="dow">S</div><div class="dow">M</div><div class="dow">T</div><div class="dow">W</div><div class="dow">T</div><div class="dow">F</div><div class="dow">S</div>
+              <!-- simple static sample grid -->
+              <div class="day"></div><div class="day"></div><div class="day"></div><div class="day"></div><div class="day">1</div><div class="day">2</div><div class="day">3</div>
+              <div class="day">4</div><div class="day">5</div><div class="day">6</div><div class="day today">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div>
+              <div class="day">11</div><div class="day">12</div><div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div>
+              <div class="day">18</div><div class="day">19</div><div class="day">20</div><div class="day">21</div><div class="day">22</div><div class="day">23</div><div class="day">24</div>
+              <div class="day">25</div><div class="day">26</div><div class="day">27</div><div class="day">28</div><div class="day">29</div><div class="day">30</div><div class="day"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-head">Mood Stickers 😀</div>
+          <div class="card-content">
+            <div class="moods" aria-label="Mood sticker samples">
+              <button type="button" aria-label="Happy">😊</button>
+              <button type="button" aria-label="Excited">🤩</button>
+              <button type="button" aria-label="Proud">🏅</button>
+              <button type="button" aria-label="Curious">🧐</button>
+              <button type="button" aria-label="Sleepy">😴</button>
+              <button type="button" aria-label="Silly">🤪</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="about">
+          <div class="card-head">About Little Diary 💖</div>
+          <div class="card-content">
+            <p>This is a kid‑friendly diary design made with only HTML & CSS. Use it as a starting point for a personal project. You can later add JavaScript or a backend to save entries.</p>
+            <ul>
+              <li>Accessible labels & big tap targets</li>
+              <li>Soft colors and playful typography</li>
+              <li>Print‑friendly entry pages</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    Made with ✨ by You — customize colors, fonts, and content.
+  </footer>
+</body>
+</html>
